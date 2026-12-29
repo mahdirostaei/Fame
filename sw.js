@@ -1,8 +1,9 @@
-const CACHE_NAME = 'hungary-phd-glass-v1';
+const CACHE_NAME = 'hungary-scholarship-editorial-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './splash-bg.jpg',
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',

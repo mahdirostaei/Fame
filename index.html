@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Stipendium Hungaricum 2027–2028</title>
+  <title>Stipendium Hungaricum 2027–2028 | راهنمای جامع بورس مجارستان</title>
 
   <!-- iOS Web App / PWA Meta -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="بورس مجارستان" />
-  <meta name="theme-color" content="#0a101d" id="theme-meta" />
+  <meta name="theme-color" content="#0d1321" id="theme-meta" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -17,34 +17,38 @@
   <!-- Persian Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-base: #0a101d;
-      --text-main: #f8fafc;
-      --text-muted: rgba(241, 245, 249, 0.72);
-      --glass-bg: rgba(255, 255, 255, 0.09);
-      --glass-bg-hover: rgba(255, 255, 255, 0.14);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --glass-highlight: rgba(255, 255, 255, 0.38);
-      --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      --hu-red: #e03e52;
-      --hu-green: #4e8d5d;
-      --accent-gold: #facc15;
-      --tab-bg: rgba(15, 23, 42, 0.62);
+      /* Modern Dark Editorial Theme (Default) */
+      --bg-base: #0d1321;
+      --text-main: #f4f1ea;
+      --text-muted: rgba(244, 241, 234, 0.68);
+      --rule-color: rgba(244, 241, 234, 0.22);
+      --rule-strong: rgba(244, 241, 234, 0.58);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --hu-red: #cf2e43;
+      --hu-green: #427a51;
+      --accent-gold: #e5b842;
+      --tab-bg: rgba(13, 19, 33, 0.78);
     }
 
     body.light {
-      --bg-base: #edf2f7;
-      --text-main: #0f172a;
-      --text-muted: rgba(15, 23, 42, 0.68);
-      --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-bg-hover: rgba(255, 255, 255, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-highlight: rgba(255, 255, 255, 0.95);
-      --glass-shadow: 0 16px 36px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
-      --tab-bg: rgba(255, 255, 255, 0.68);
+      /* Modern Warm Newspaper Light Theme */
+      --bg-base: #f5f1e8;
+      --text-main: #181a1f;
+      --text-muted: rgba(24, 26, 31, 0.66);
+      --rule-color: rgba(24, 26, 31, 0.16);
+      --rule-strong: rgba(24, 26, 31, 0.75);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(24, 26, 31, 0.12);
+      --glass-shadow: 0 14px 32px rgba(24, 26, 31, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --tab-bg: rgba(245, 241, 232, 0.82);
     }
 
     * {
@@ -59,16 +63,16 @@
       background-color: var(--bg-base);
       color: var(--text-main);
       overflow-x: hidden;
-      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 105px);
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 108px);
       transition: background-color 0.4s ease, color 0.35s ease;
     }
 
-    /* ================= FULL-SCREEN WAVING FLAGS SPLASH SCREEN ================= */
+    /* ================= TEXT-FREE BANNER SPLASH SCREEN ================= */
     #splash-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #050810;
+      background: #050810 url('splash-bg.jpg') center/cover no-repeat;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -84,100 +88,16 @@
       pointer-events: none;
     }
 
-    /* Fullscreen Split Waving Flags Backdrop */
-    .flags-backdrop {
-      position: absolute;
-      inset: -12%;
-      display: flex;
-      direction: ltr; /* Iran left half, Hungary right half */
-      z-index: 1;
-    }
-
-    .flag-half {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transform-origin: center;
-    }
-
-    /* Waving cloth ripple animation */
-    .flag-half.iran-half {
-      animation: waveIran 4.8s ease-in-out infinite alternate;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .flag-half.hungary-half {
-      animation: waveHungary 5.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes waveIran {
-      0% { transform: skewY(-1.8deg) scale(1.03); }
-      50% { transform: skewY(1.6deg) scale(1.06); }
-      100% { transform: skewY(-1.2deg) scale(1.04); }
-    }
-
-    @keyframes waveHungary {
-      0% { transform: skewY(1.8deg) scale(1.04); }
-      50% { transform: skewY(-1.6deg) scale(1.06); }
-      100% { transform: skewY(1.3deg) scale(1.03); }
-    }
-
-    .stripe {
-      flex: 1;
-      width: 100%;
-      position: relative;
-    }
-
-    /* Iran Flag Colors */
-    .ir-green { background: #239f40; }
-    .ir-white { background: #f8fafc; display: flex; align-items: center; justify-content: center; }
-    .ir-red { background: #da0000; }
-
-    /* Hungary Flag Colors */
-    .hu-red { background: #cd2a3e; }
-    .hu-white { background: #f8fafc; }
-    .hu-green { background: #436f4d; }
-
-    /* Moving wind / fabric shimmer folds */
-    .wind-overlay {
+    .splash-overlay {
       position: absolute;
       inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(
-          105deg,
-          rgba(255, 255, 255, 0.0) 0%,
-          rgba(255, 255, 255, 0.18) 10%,
-          rgba(0, 0, 0, 0.22) 22%,
-          rgba(255, 255, 255, 0.0) 34%
-        );
-      background-size: 260% 100%;
-      animation: windSweep 3.8s linear infinite;
-      mix-blend-mode: overlay;
-    }
-
-    @keyframes windSweep {
-      0% { background-position: 100% 0; }
-      100% { background-position: -160% 0; }
-    }
-
-    /* Subtle dark vignette so center logo pops with luxury contrast */
-    .splash-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      background: radial-gradient(circle at center, rgba(10, 16, 29, 0.28) 0%, rgba(5, 8, 16, 0.58) 65%, rgba(5, 8, 16, 0.85) 100%);
+      background: radial-gradient(circle at center, rgba(10, 16, 29, 0.22) 0%, rgba(10, 16, 29, 0.56) 100%);
       pointer-events: none;
     }
 
-    /* Center Foreground Content */
     .splash-center {
       position: relative;
-      z-index: 4;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -186,18 +106,18 @@
     }
 
     .splash-logo-wrap {
-      width: 146px;
-      height: 146px;
-      border-radius: 34px;
-      padding: 7px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.48), rgba(255,255,255,0.12));
+      width: 136px;
+      height: 136px;
+      border-radius: 32px;
+      padding: 6px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.52), rgba(255,255,255,0.14));
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
       box-shadow:
-        0 26px 64px rgba(0, 0, 0, 0.65),
-        0 0 42px rgba(250, 204, 21, 0.28),
-        inset 0 1px 2px rgba(255, 255, 255, 0.75);
+        0 26px 64px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(250, 204, 21, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
       opacity: 0;
       transform: scale(0.78);
       animation: logoPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
@@ -211,40 +131,24 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 27px;
+      border-radius: 26px;
       display: block;
-    }
-
-    .splash-sub {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.6px;
-      margin: 22px 0 18px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      text-shadow: 0 2px 8px rgba(0,0,0,0.45);
-      opacity: 0;
-      animation: fadeText 0.7s ease 0.5s forwards;
-    }
-
-    @keyframes fadeText {
-      to { opacity: 1; }
     }
 
     .splash-loader {
       width: 160px;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.28);
       overflow: hidden;
       backdrop-filter: blur(8px);
+      margin-top: 26px;
       opacity: 0;
-      animation: fadeText 0.6s ease 0.65s forwards;
+      animation: fadeText 0.6s ease 0.55s forwards;
+    }
+
+    @keyframes fadeText {
+      to { opacity: 1; }
     }
 
     .splash-loader-bar {
@@ -259,7 +163,7 @@
       to { width: 100%; }
     }
 
-    /* Ambient Liquid Glass Mesh Background */
+    /* Subtle Ambient Backdrop */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -271,177 +175,187 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(78px);
-      opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+      filter: blur(95px);
+      opacity: 0.26;
+      animation: floatOrb 22s ease-in-out infinite alternate;
     }
 
-    .orb-red {
-      width: 340px;
-      height: 340px;
-      top: -90px;
-      right: -80px;
-      background: radial-gradient(circle, #cd2a3e, transparent 70%);
-    }
-
-    .orb-green {
-      width: 380px;
-      height: 380px;
-      bottom: -80px;
-      left: -90px;
-      background: radial-gradient(circle, #436f4d, transparent 70%);
-      animation-delay: -6s;
-    }
-
-    .orb-gold {
-      width: 260px;
-      height: 260px;
-      top: 40%;
-      left: 35%;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.35), transparent 70%);
-      animation-delay: -11s;
-    }
+    .orb-red { width: 320px; height: 320px; top: -80px; right: -80px; background: radial-gradient(circle, #cf2e43, transparent 70%); }
+    .orb-green { width: 360px; height: 360px; bottom: -80px; left: -90px; background: radial-gradient(circle, #427a51, transparent 70%); animation-delay: -7s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, 34px) scale(1.12); }
+      100% { transform: translate(24px, 30px) scale(1.1); }
     }
 
-    /* Container */
+    /* App Container */
     .app-shell {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
-    /* Liquid Glass Surface */
+    /* Modern Glass Card with Editorial Crispness */
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      border-radius: 26px;
+      border-radius: 18px;
     }
 
-    /* Top Header */
-    .top-bar {
+    /* ================= NEWSPAPER MASTHEAD HEADER ================= */
+    .masthead {
+      padding: 12px 4px 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--rule-strong);
+      position: relative;
+    }
+
+    .masthead-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+
+    .masthead-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: 1px solid rgba(255,255,255,0.35);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--rule-color);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       object-fit: cover;
     }
 
     .brand-text h1 {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 900;
       margin: 0;
+      letter-spacing: -0.3px;
     }
 
     .brand-text span {
       font-size: 11px;
+      font-weight: 600;
       color: var(--text-muted);
+      letter-spacing: 0.4px;
       display: block;
     }
 
     .icon-btn {
       width: 38px;
       height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      border: 1px solid var(--rule-color);
+      background: var(--glass-bg-elevated);
       color: var(--text-main);
       display: grid;
       place-items: center;
       cursor: pointer;
       font-size: 16px;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* Newspaper Editorial Menu Strip (Horizontal Rule Navigation) */
+    .editorial-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 2px solid var(--rule-strong);
+      margin-bottom: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    .icon-btn:active {
-      transform: scale(0.9);
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 11px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-left: 1px solid var(--rule-color);
+      transition: all 0.2s ease;
+    }
+    .nav-tab:last-child { border-left: none; }
+    .nav-tab.active {
+      color: var(--text-main);
+      background: var(--glass-bg-elevated);
+      box-shadow: inset 0 -3px 0 var(--hu-red);
     }
 
-    /* Hero Countdown Card */
+    /* ================= HERO EDITORIAL FEATURE ================= */
     .hero-card {
       padding: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
-    }
-
-    .flag-pill {
+    .edition-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
+      gap: 7px;
       font-size: 11px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid var(--glass-border);
-      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--hu-red);
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--hu-red);
     }
 
-    .flag-dots {
-      display: inline-flex;
-      gap: 3px;
-    }
-    .dot-r { width: 7px; height: 7px; border-radius: 50%; background: #cd2a3e; }
-    .dot-w { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.1); }
-    .dot-g { width: 7px; height: 7px; border-radius: 50%; background: #436f4d; }
+    body.light .edition-kicker { color: #b91c1c; border-color: #b91c1c; }
 
     .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      line-height: 1.4;
     }
 
     .hero-sub {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
-      margin: 0 0 16px;
-      line-height: 1.6;
+      margin: 0 0 18px;
+      line-height: 1.7;
     }
 
+    /* Newspaper Column KPI Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+      margin-bottom: 14px;
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 12px 14px;
+      padding: 12px 10px;
+      border-left: 1px solid var(--rule-color);
     }
+    .stat-box:last-child { border-left: none; }
 
     .stat-label {
       font-size: 11px;
@@ -451,40 +365,55 @@
     }
 
     .stat-value {
-      font-size: 19px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 900;
     }
 
     .progress-track {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.14);
+      height: 6px;
+      background: var(--rule-color);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 14px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
       background: linear-gradient(90deg, var(--hu-green), var(--accent-gold), var(--hu-red));
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Views */
-    .view { display: none; animation: fadeUp 0.3s ease; }
+    .view { display: none; animation: fadeUp 0.28s ease; }
     .view.active { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Phase Accordion */
+    /* ================= NEWSPAPER SECTION HEADERS / ACCORDION ================= */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule-color);
+    }
+
     .phase-card {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       overflow: hidden;
-      transition: transform 0.2s ease;
+      border-radius: 16px;
     }
 
     .phase-header {
@@ -492,7 +421,7 @@
       background: transparent;
       border: none;
       color: inherit;
-      padding: 16px 18px;
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -509,19 +438,20 @@
     .phase-num {
       width: 34px;
       height: 34px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(205,42,62,0.85), rgba(67,111,77,0.85));
-      color: #fff;
-      font-weight: 800;
+      border-radius: 8px;
+      border: 1px solid var(--rule-strong);
+      color: var(--text-main);
+      font-weight: 900;
       font-size: 14px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      background: var(--glass-bg-elevated);
     }
 
     .phase-title {
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 800;
       margin: 0;
     }
 
@@ -533,55 +463,51 @@
     }
 
     .phase-badge {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid var(--glass-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-color);
+      background: var(--glass-bg-elevated);
     }
 
     .phase-body {
-      padding: 0 14px 14px;
+      padding: 0 16px 14px;
       display: none;
+      border-top: 1px solid var(--rule-color);
     }
 
-    .phase-card.open .phase-body {
-      display: block;
-    }
+    .phase-card.open .phase-body { display: block; }
 
-    /* Task Items */
+    /* Newspaper Row Tasks */
     .task-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 11px 12px;
-      margin-top: 8px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 11px 4px;
+      border-bottom: 1px dashed var(--rule-color);
       cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
+      transition: opacity 0.2s;
     }
-
-    .task-item:active { transform: scale(0.985); }
-    .task-item.done { opacity: 0.62; }
+    .task-item:last-child { border-bottom: none; }
+    .task-item.done { opacity: 0.52; }
     .task-item.done .task-text { text-decoration: line-through; }
 
-    .check-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--glass-highlight);
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--rule-strong);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       margin-top: 2px;
       font-size: 12px;
-      transition: all 0.22s ease;
+      font-weight: 900;
+      transition: all 0.2s ease;
     }
 
-    .task-item.done .check-circle {
+    .task-item.done .check-box {
       background: var(--hu-green);
       border-color: var(--hu-green);
       color: #fff;
@@ -589,17 +515,17 @@
 
     .task-text {
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.6;
       flex: 1;
     }
 
     /* Notes & Settings Inputs */
     .glass-input, .glass-textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-elevated);
+      border: 1px solid var(--rule-color);
       color: var(--text-main);
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 13.5px;
       outline: none;
@@ -607,31 +533,32 @@
     }
 
     .glass-textarea {
-      min-height: 160px;
+      min-height: 170px;
       resize: vertical;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     .glass-btn {
       width: 100%;
       padding: 12px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: linear-gradient(135deg, rgba(205,42,62,0.85), rgba(168,31,49,0.9));
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--hu-red);
       color: #fff;
       font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
-      transition: transform 0.15s;
+      transition: transform 0.15s, opacity 0.2s;
     }
     .glass-btn.secondary {
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--glass-bg-elevated);
       color: var(--text-main);
+      border: 1px solid var(--rule-color);
       margin-top: 8px;
     }
     .glass-btn:active { transform: scale(0.98); }
 
-    /* Floating iOS 27 Liquid Glass Tab Bar */
+    /* Modern Editorial Bottom Bar (iOS Floating) */
     .tab-bar {
       position: fixed;
       bottom: calc(env(safe-area-inset-bottom) + 14px);
@@ -645,10 +572,10 @@
       gap: 4px;
       border-radius: 999px;
       background: var(--tab-bg);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       z-index: 100;
     }
 
@@ -656,72 +583,61 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 9px 6px;
+      padding: 8px 6px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
-      background: rgba(255, 255, 255, 0.2);
+      background: var(--glass-bg-elevated);
       color: var(--text-main);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .panel-pad { padding: 18px; margin-bottom: 14px; }
-    .panel-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
-    .guide-step { font-size: 12.5px; color: var(--text-muted); line-height: 1.8; margin: 6px 0; }
-    .link-chip {
-      display: inline-block;
-      margin: 4px 0 0 6px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid var(--glass-border);
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-color);
+    }
+    .guide-step { font-size: 12.5px; color: var(--text-muted); line-height: 1.85; margin: 6px 0; }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 4px;
+      border-bottom: 1px dashed var(--rule-color);
       color: var(--text-main);
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 600;
     }
+    .link-row:last-child { border-bottom: none; }
+    .link-row span { color: var(--text-muted); font-size: 12px; }
   </style>
 </head>
 <body>
-  <!-- FULLSCREEN WAVING FLAGS SPLASH SCREEN -->
+  <!-- TEXT-FREE BANNER SPLASH SCREEN -->
   <div id="splash-screen">
-    <div class="flags-backdrop">
-      <!-- Iran Flag Half (Left) -->
-      <div class="flag-half iran-half">
-        <div class="stripe ir-green"></div>
-        <div class="stripe ir-white">
-          <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#da0000" stroke-width="1.9" opacity="0.82">
-            <circle cx="12" cy="12" r="7"/>
-            <path d="M12 4.5v15M8 9c0 3 2 5 4 5s4-2 4-5"/>
-          </svg>
-        </div>
-        <div class="stripe ir-red"></div>
-      </div>
-
-      <!-- Hungary Flag Half (Right) -->
-      <div class="flag-half hungary-half">
-        <div class="stripe hu-red"></div>
-        <div class="stripe hu-white"></div>
-        <div class="stripe hu-green"></div>
-      </div>
-    </div>
-
-    <div class="wind-overlay"></div>
-    <div class="splash-vignette"></div>
-
+    <div class="splash-overlay"></div>
     <div class="splash-center">
       <div class="splash-logo-wrap">
         <img src="apple-touch-icon.png" alt="لوگوی بورس مجارستان" />
       </div>
-      <p class="splash-sub">Stipendium Hungaricum • 2027–2028</p>
       <div class="splash-loader">
         <div class="splash-loader-bar"></div>
       </div>
@@ -731,35 +647,44 @@
   <div class="ambient-bg">
     <div class="orb orb-red"></div>
     <div class="orb orb-green"></div>
-    <div class="orb orb-gold"></div>
   </div>
 
   <div class="app-shell">
-    <!-- Top Floating Pill -->
-    <header class="top-bar glass">
-      <div class="brand">
-        <img src="apple-touch-icon.png" alt="آیکون بورس مجارستان" />
-        <div class="brand-text">
-          <h1>بورس دکتری مجارستان</h1>
-          <span>Stipendium Hungaricum 2027–2028</span>
-        </div>
+    <!-- NEWSPAPER MASTHEAD HEADER -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>ویژه‌نامه فراخوان ۲۰۲۷–۲۰۲۸</span>
+        <span>کارشناسی • ارشد • دکتری</span>
       </div>
-      <button class="icon-btn" id="themeToggle" title="تغییر تم">☀️</button>
+      <div class="masthead-main">
+        <div class="brand">
+          <img src="apple-touch-icon.png" alt="آیکون بورس مجارستان" />
+          <div class="brand-text">
+            <h1>بورس تحصیلی مجارستان</h1>
+            <span>STIPENDIUM HUNGARICUM</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="تغییر تم روزنامه‌ای روشن / مدرن تاریک">☀️</button>
+      </div>
     </header>
+
+    <!-- NEWSPAPER EDITORIAL HORIZONTAL MENU -->
+    <nav class="editorial-nav">
+      <button class="nav-tab active" data-target="view-roadmap">صفحه اول • مراحل</button>
+      <button class="nav-tab" data-target="view-notes">دفترچه و پیوندها</button>
+      <button class="nav-tab" data-target="view-settings">راهنمای نصب</button>
+    </nav>
 
     <!-- View 1: Checklist Roadmap -->
     <main id="view-roadmap" class="view active">
       <section class="hero-card glass">
-        <div class="flag-pill">
-          <span class="flag-dots"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-g"></i></span>
-          ویژه تغییر اقلیم • دانشگاه فردوسی مشهد
-        </div>
-        <h2 class="hero-title">مسیر گام‌به‌گام تا پذیرش دکتری</h2>
-        <p class="hero-sub">آخرین مهلت ثبت‌نام در هر دو سامانه سجاد و بورس مجارستان: <strong>۲۵ دی ۱۴۰۵</strong></p>
+        <div class="edition-kicker">گزارش و چک‌لیست اجرایی</div>
+        <h2 class="hero-title">مراحل گام‌به‌گام پذیرش بورس دولت مجارستان</h2>
+        <p class="hero-sub">آخرین مهلت ثبت‌نام هم‌زمان در سامانه بورس مجارستان و سامانه جامع امور دانشجویان (سجاد): <strong>۲۵ دی ۱۴۰۵</strong></p>
 
         <div class="stats-grid">
           <div class="stat-box">
-            <span class="stat-label">زمان باقی‌مانده تا ددلاین</span>
+            <span class="stat-label">فرصت باقی‌مانده تا ددلاین</span>
             <span class="stat-value" id="countdownText">-- روز</span>
           </div>
           <div class="stat-box">
@@ -772,108 +697,120 @@
         </div>
       </section>
 
+      <div class="section-divider">ستون مراحل و اقدامات</div>
       <div id="phasesContainer"></div>
 
       <!-- Add custom task -->
       <section class="glass panel-pad">
-        <h3 class="panel-title">➕ افزودن مورد جدید</h3>
-        <input type="text" id="newTaskInput" class="glass-input" placeholder="مثلاً: ایمیل زدن به استاد دانشگاه ELTE..." />
-        <button class="glass-btn" id="addTaskBtn">افزودن به مرحله اول</button>
+        <h3 class="panel-title">افزودن یادداشت یا مورد جدید به چک‌لیست</h3>
+        <input type="text" id="newTaskInput" class="glass-input" placeholder="مثلاً: آماده کردن ترجمه ریزنمرات یا ایمیل به دانشگاه..." />
+        <button class="glass-btn" id="addTaskBtn">افزودن به بخش اول</button>
       </section>
     </main>
 
     <!-- View 2: Notes & Links -->
     <section id="view-notes" class="view">
       <div class="glass panel-pad">
-        <h3 class="panel-title">📝 یادداشت‌های شخصی اپلای</h3>
-        <textarea id="personalNotes" class="glass-textarea" placeholder="ایمیل اساتید، وضعیت ترجمه مدارک، ایده‌های پروپوزال و نکات مصاحبه را اینجا بنویس... (خودکار ذخیره می‌شود)"></textarea>
-        <div style="font-size:11px; color:var(--text-muted);" id="noteStatus">ذخیره‌سازی خودکار فعال است.</div>
+        <h3 class="panel-title">دفترچه یادداشت‌های شخصی</h3>
+        <textarea id="personalNotes" class="glass-textarea" placeholder="نام دانشگاه‌ها، وضعیت ترجمه مدارک، شماره پیگیری و نکات مصاحبه را اینجا بنویسید... (ذخیره خودکار)"></textarea>
+        <div style="font-size:11px; color:var(--text-muted);" id="noteStatus">ذخیره‌سازی خودکار روی دستگاه فعال است.</div>
       </div>
 
       <div class="glass panel-pad">
-        <h3 class="panel-title">🔗 لینک‌های ضروری</h3>
-        <a class="link-chip" href="https://apply.stipendiumhungaricum.hu" target="_blank" rel="noopener">سامانه Stipendium Hungaricum</a>
-        <a class="link-chip" href="https://sajad.saorg.ir" target="_blank" rel="noopener">سامانه سجاد وزارت علوم</a>
-        <a class="link-chip" href="https://scholarship.saorg.ir/news/249171415146" target="_blank" rel="noopener">متن کامل فراخوان ۱۴۰۵</a>
+        <h3 class="panel-title">پیوندها و سامانه‌های رسمی</h3>
+        <div class="link-list">
+          <a class="link-row" href="https://apply.stipendiumhungaricum.hu" target="_blank" rel="noopener">
+            سامانه ثبت‌نام بورس مجارستان
+            <span>apply.stipendiumhungaricum.hu ↗</span>
+          </a>
+          <a class="link-row" href="https://sajad.saorg.ir" target="_blank" rel="noopener">
+            سامانه جامع امور دانشجویان (سجاد)
+            <span>sajad.saorg.ir ↗</span>
+          </a>
+          <a class="link-row" href="https://scholarship.saorg.ir/news/249171415146" target="_blank" rel="noopener">
+            متن کامل اطلاعیه رسمی فراخوان
+            <span>scholarship.saorg.ir ↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- View 3: iOS / GitHub Guide & Backup -->
     <section id="view-settings" class="view">
       <div class="glass panel-pad">
-        <h3 class="panel-title">📱 نصب روی آیفون (iOS)</h3>
-        <p class="guide-step">۱. لینک گیت‌هاب پیجز این برنامه را در مرورگر <strong>Safari</strong> باز کن.</p>
-        <p class="guide-step">۲. دکمه <strong>Share</strong> (مربع و فلش رو به بالا) را بزن.</p>
-        <p class="guide-step">۳. گزینه <strong>Add to Home Screen</strong> را انتخاب کن تا آیکون شیشه‌ای مجارستان کنار اپلیکیشن‌های آیفون قرار بگیرد و تمام‌صفحه اجرا شود.</p>
+        <h3 class="panel-title">نصب روی آیفون (iOS)</h3>
+        <p class="guide-step">۱. لینک گیت‌هاب پیجز این برنامه را در مرورگر <strong>Safari</strong> باز کنید.</p>
+        <p class="guide-step">۲. دکمه <strong>Share</strong> (مربع و فلش رو به بالا) را لمس کنید.</p>
+        <p class="guide-step">۳. گزینه <strong>Add to Home Screen</strong> را انتخاب کنید تا با آیکون اختصاصی و تمام‌صفحه اجرا شود.</p>
       </div>
 
       <div class="glass panel-pad">
-        <h3 class="panel-title">💾 پشتیبان‌گیری اطلاعات</h3>
+        <h3 class="panel-title">مدیریت و پشتیبان‌گیری داده‌ها</h3>
         <button class="glass-btn" id="exportBtn">دانلود فایل پشتیبان (JSON)</button>
-        <button class="glass-btn secondary" id="replaySplashBtn">نمایش مجدد انیمیشن لوگو</button>
+        <button class="glass-btn secondary" id="replaySplashBtn">نمایش مجدد صفحه شروع</button>
         <button class="glass-btn secondary" id="resetBtn">بازنشانی کامل چک‌لیست</button>
       </div>
     </section>
   </div>
 
-  <!-- Floating Bottom Tab Bar -->
+  <!-- Floating Modern Bottom Tab Bar -->
   <nav class="tab-bar">
     <button class="tab-btn active" data-target="view-roadmap"><span>📋</span>مراحل</button>
-    <button class="tab-btn" data-target="view-notes"><span>📝</span>یادداشت</button>
-    <button class="tab-btn" data-target="view-settings"><span>⚙️</span>نصب و پشتیبان</button>
+    <button class="tab-btn" data-target="view-notes"><span>📰</span>دفترچه</button>
+    <button class="tab-btn" data-target="view-settings"><span>⚙️</span>تنظیمات</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'sh_2027_liquid_glass_state_v3';
+    const STORAGE_KEY = 'sh_2027_general_editorial_v5';
 
     const DEFAULT_PHASES = [
       {
         id: 'p1', num: '۱', title: 'آماده‌سازی مدارک پایه', date: 'الان تا ۲۰ دی ۱۴۰۵',
         tasks: [
-          { id: 't1', text: 'ترجمه رسمی مدرک کارشناسی و ریزنمرات (همراه مهرها)', done: false },
-          { id: 't2', text: 'گرفتن گواهی اشتغال به تحصیل ترم ۳ ارشد تغییر اقلیم (فردوسی)', done: false },
-          { id: 't3', text: 'آماده‌سازی مدرک زبان انگلیسی (IELTS / TOEFL یا معادل)', done: false },
-          { id: 't4', text: 'تهیه رزومه آکادمیک (CV) و انگیزه‌نامه تخصصی دکتری', done: false },
-          { id: 't5', text: 'اسکن باکیفیت گذرنامه معتبر', done: false }
+          { id: 't1', text: 'ترجمه رسمی آخرین مدرک تحصیلی و ریزنمرات (همراه مهرهای معتبر)', done: false },
+          { id: 't2', text: 'تهیه گواهی اشتغال به تحصیل (برای دانشجویان ترم آخر)', done: false },
+          { id: 't3', text: 'آماده‌سازی مدرک زبان انگلیسی معتبر (یا مدارک مورد قبول دانشگاه مقصد)', done: false },
+          { id: 't4', text: 'تنظیم رزومه تحصیلی/حرفه‌ای (CV) و انگیزه‌نامه (Motivation Letter)', done: false },
+          { id: 't5', text: 'تهیه اسکن خوانا و رنگی از گذرنامه معتبر', done: false }
         ]
       },
       {
-        id: 'p2', num: '۲', title: 'یافتن استاد راهنما و پروپوزال', date: 'هم‌زمان تا ۲۵ دی ۱۴۰۵',
+        id: 'p2', num: '۲', title: 'انتخاب دانشگاه، برنامه و مدارک تکمیلی', date: 'هم‌زمان تا ۲۵ دی ۱۴۰۵',
         tasks: [
-          { id: 't6', text: 'انتخاب رشته‌های دکتری تغییر اقلیم در ELTE، BME، سگد و دبرسن', done: false },
-          { id: 't7', text: 'نگارش پروپوزال تحقیقاتی دکتری (مدل‌سازی اقلیم / خشکسالی / CMIP6)', done: false },
-          { id: 't8', text: 'ایمیل زدن به اساتید مجارستان برای گرفتن نامه پذیرش (Supervisor Letter)', done: false }
+          { id: 't6', text: 'بررسی و انتخاب حداکثر ۲ برنامه تحصیلی و دانشگاه در مجارستان', done: false },
+          { id: 't7', text: 'تهیه توصیه‌نامه از اساتید (در صورت نیاز مقطع یا دانشگاه)', done: false },
+          { id: 't8', text: 'نگارش طرح تحقیقاتی (Research Plan) و نامه استاد راهنما (ویژه داوطلبان دکتری)', done: false }
         ]
       },
       {
         id: 'p3', num: '۳', title: 'ثبت‌نام دوگانه (بورس مجارستان + سجاد)', date: 'مهلت نهایی: ۲۵ دی ۱۴۰۵',
         tasks: [
-          { id: 't9', text: 'ساخت اکانت و ثبت‌نام در apply.stipendiumhungaricum.hu', done: false },
-          { id: 't10', text: 'آپلود کامل مدارک، توصیه‌نامه‌ها و پروپوزال در پورتال مجارستان', done: false },
-          { id: 't11', text: 'ثبت‌نام هم‌زمان در سامانه سجاد (sajad.saorg.ir)', done: false },
-          { id: 't12', text: 'دریافت کد رهگیری از هر دو سامانه و چک نهایی', done: false }
+          { id: 't9', text: 'ایجاد حساب کاربری و تکمیل فرم در apply.stipendiumhungaricum.hu', done: false },
+          { id: 't10', text: 'بارگذاری کامل تمام مدارک و ارسال نهایی (Submit) در سامانه مجارستان', done: false },
+          { id: 't11', text: 'ثبت‌نام هم‌زمان در سامانه جامع امور دانشجویان (sajad.saorg.ir)', done: false },
+          { id: 't12', text: 'ذخیره کد رهگیری و تأییدیه ثبت‌نام از هر دو سامانه', done: false }
         ]
       },
       {
-        id: 'p4', num: '۴', title: 'ارزیابی اولیه و گواهی پزشکی', date: 'مهلت پزشکی: ۲۶ فروردین ۱۴۰۶',
+        id: 'p4', num: '۴', title: 'ارزیابی اولیه و گواهی سلامت پزشکی', date: 'مهلت پزشکی: ۲۶ فروردین ۱۴۰۶',
         tasks: [
-          { id: 't13', text: 'پیگیری نامزدی (Nomination) از سمت وزارت علوم ایران', done: false },
-          { id: 't14', text: 'انجام معاینات پزشکی و آپلود گواهی سلامت رسمی', done: false }
+          { id: 't13', text: 'پیگیری نتیجه نامزدی اولیه (Nomination) از طرف سازمان امور دانشجویان', done: false },
+          { id: 't14', text: 'انجام معاینات پزشکی و بارگذاری گواهی سلامت رسمی در سامانه', done: false }
         ]
       },
       {
-        id: 'p5', num: '۵', title: 'آزمون و مصاحبه دانشگاه‌ها', date: 'بهار ۱۴۰۶ (فروردین تا خرداد)',
+        id: 'p5', num: '۵', title: 'آزمون ورودی و مصاحبه دانشگاه‌ها', date: 'بهار ۱۴۰۶ (فروردین تا خرداد)',
         tasks: [
-          { id: 't15', text: 'آمادگی برای ارائه آنلاین پروپوزال دکتری به زبان انگلیسی', done: false },
-          { id: 't16', text: 'شرکت در مصاحبه علمی دانشگاه‌های مجارستان', done: false }
+          { id: 't15', text: 'پیگیری ایمیل‌های دانشگاه مقصد برای زمان آزمون یا مصاحبه آنلاین', done: false },
+          { id: 't16', text: 'شرکت در آزمون یا مصاحبه ارزیابی علمی و زبان', done: false }
         ]
       },
       {
-        id: 'p6', num: '۶', title: 'نتایج نهایی، ویزا و اعزام', date: 'تیر تا ۸ مهر ۱۴۰۶',
+        id: 'p6', num: '۶', title: 'اعلام نتایج نهایی، ویزا و اعزام', date: 'تیر تا ۸ مهر ۱۴۰۶',
         tasks: [
           { id: 't17', text: 'دریافت نامه پذیرش نهایی (Letter of Award) در اواسط تیر ۱۴۰۶', done: false },
-          { id: 't18', text: 'درخواست ویزای تحصیلی مجارستان و رزرو خوابگاه یا خانه', done: false },
-          { id: 't19', text: 'خرید بلیت و ورود به مجارستان (۸ مهر ۱۴۰۶)', done: false }
+          { id: 't18', text: 'اقدام برای اخذ ویزای تحصیلی مجارستان و هماهنگی خوابگاه یا اسکان', done: false },
+          { id: 't19', text: 'تهیه بلیت و ورود به مجارستان (۸ مهر ۱۴۰۶)', done: false }
         ]
       }
     ];
@@ -881,7 +818,7 @@
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
       phases: DEFAULT_PHASES,
       notes: '',
-      theme: 'dark'
+      theme: 'light' // Starts in crisp modern newspaper light mode
     };
 
     const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -897,7 +834,7 @@
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('splash-screen').classList.add('hidden');
-      }, 2600);
+      }, 2500);
     });
     document.getElementById('replaySplashBtn').addEventListener('click', showSplash);
 
@@ -909,7 +846,7 @@
       const el = document.getElementById('countdownText');
       if (diffDays > 0) el.textContent = diffDays.toLocaleString('fa-IR') + ' روز';
       else if (diffDays === 0) el.textContent = 'امروز!';
-      else el.textContent = 'به پایان رسید';
+      else el.textContent = 'پایان یافته';
     }
 
     function renderPhases() {
@@ -934,7 +871,7 @@
                 <span class="phase-date">${phase.date}</span>
               </div>
             </div>
-            <span class="phase-badge">${pDone}/${phase.tasks.length}</span>
+            <span class="phase-badge">${pDone.toLocaleString('fa-IR')}/${phase.tasks.length.toLocaleString('fa-IR')}</span>
           </button>
           <div class="phase-body"></div>
         `;
@@ -948,7 +885,7 @@
           const item = document.createElement('div');
           item.className = 'task-item' + (task.done ? ' done' : '');
           item.innerHTML = `
-            <div class="check-circle">${task.done ? '✓' : ''}</div>
+            <div class="check-box">${task.done ? '✓' : ''}</div>
             <div class="task-text">${task.text}</div>
           `;
           item.addEventListener('click', () => {
@@ -987,22 +924,27 @@
       document.getElementById('noteStatus').textContent = 'ذخیره شد ✓';
     });
 
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.target).classList.add('active');
+    // Unified Navigation Switcher (Both Top Editorial Menu & Bottom Floating Bar)
+    function switchView(targetId) {
+      document.querySelectorAll('.nav-tab, .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === targetId);
       });
+      document.querySelectorAll('.view').forEach(v => {
+        v.classList.toggle('active', v.id === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tab, .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.target));
     });
 
-    // Theme
+    // Theme Toggle
     const themeBtn = document.getElementById('themeToggle');
     function applyTheme() {
       document.body.classList.toggle('light', state.theme === 'light');
       themeBtn.textContent = state.theme === 'light' ? '🌙' : '☀️';
-      document.getElementById('theme-meta').setAttribute('content', state.theme === 'light' ? '#edf2f7' : '#0a101d');
+      document.getElementById('theme-meta').setAttribute('content', state.theme === 'light' ? '#f5f1e8' : '#0d1321');
     }
     themeBtn.addEventListener('click', () => {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
@@ -1015,7 +957,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'hungary-phd-backup.json';
+      a.download = 'hungary-scholarship-backup.json';
       a.click();
     });
 

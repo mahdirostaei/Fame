@@ -1,12 +1,12 @@
 {
-  "name": "مسیر دکتری مجارستان | Stipendium Hungaricum",
+  "name": "Stipendium Hungaricum 2027–2028",
   "short_name": "بورس مجارستان",
-  "description": "اپلیکیشن و چک‌لیست تعاملی با طراحی لیکویید گلس (iOS 27) برای اپلای دکتری تغییر اقلیم در مجارستان ۲۰۲۷-۲۰۲۸",
+  "description": "راهنما و چک‌لیست تعاملی فراخوان بورس تحصیلی دولت مجارستان ۲۰۲۷-۲۰۲۸ (کارشناسی، کارشناسی ارشد و دکتری)",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#cd2a3e",
+  "background_color": "#f6f3ed",
+  "theme_color": "#1a202c",
   "lang": "fa",
   "dir": "rtl",
   "icons": [
