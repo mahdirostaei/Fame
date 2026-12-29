@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مسیر دکتری مجارستان | Stipendium Hungaricum</title>
+
+  <!-- iOS Web App / PWA Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="بورس مجارستان" />
+  <meta name="theme-color" content="#0b1120" id="theme-meta" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+
+  <!-- Persian Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #0a101d;
+      --text-main: #f8fafc;
+      --text-muted: rgba(241, 245, 249, 0.72);
+      --glass-bg: rgba(255, 255, 255, 0.09);
+      --glass-bg-hover: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.38);
+      --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      --hu-red: #e03e52;
+      --hu-green: #4e8d5d;
+      --accent-gold: #facc15;
+      --tab-bg: rgba(15, 23, 42, 0.62);
+    }
+
+    body.light {
+      --bg-base: #edf2f7;
+      --text-main: #0f172a;
+      --text-muted: rgba(15, 23, 42, 0.68);
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-hover: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 16px 36px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --tab-bg: rgba(255, 255, 255, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      overflow-x: hidden;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 105px);
+      transition: background-color 0.4s ease, color 0.35s ease;
+    }
+
+    /* Ambient Liquid Glass Mesh Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-red {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -80px;
+      background: radial-gradient(circle, #cd2a3e, transparent 70%);
+    }
+
+    .orb-green {
+      width: 380px;
+      height: 380px;
+      bottom: -80px;
+      left: -90px;
+      background: radial-gradient(circle, #436f4d, transparent 70%);
+      animation-delay: -6s;
+    }
+
+    .orb-gold {
+      width: 260px;
+      height: 260px;
+      top: 40%;
+      left: 35%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.35), transparent 70%);
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 34px) scale(1.12); }
+    }
+
+    /* Container */
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Liquid Glass Surface */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 26px;
+    }
+
+    /* Top Header (Dynamic Island feel) */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Hero Countdown Card */
+    .hero-card {
+      padding: 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+    }
+
+    .flag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 10px;
+    }
+
+    .flag-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .dot-r { width: 7px; height: 7px; border-radius: 50%; background: #cd2a3e; }
+    .dot-w { width: 7px; height: 7px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0,0,0,0.1); }
+    .dot-g { width: 7px; height: 7px; border-radius: 50%; background: #436f4d; }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      line-height: 1.6;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--hu-green), var(--accent-gold), var(--hu-red));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeUp 0.3s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Phase Accordion */
+    .phase-card {
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .phase-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .phase-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(205,42,62,0.85), rgba(67,111,77,0.85));
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .phase-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .phase-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .phase-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--glass-border);
+    }
+
+    .phase-body {
+      padding: 0 14px 14px;
+      display: none;
+    }
+
+    .phase-card.open .phase-body {
+      display: block;
+    }
+
+    /* Task Items */
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .task-item:active { transform: scale(0.985); }
+    .task-item.done { opacity: 0.62; }
+    .task-item.done .task-text { text-decoration: line-through; }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--glass-highlight);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 12px;
+      transition: all 0.22s ease;
+    }
+
+    .task-item.done .check-circle {
+      background: var(--hu-green);
+      border-color: var(--hu-green);
+      color: #fff;
+    }
+
+    .task-text {
+      font-size: 13px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* Notes & Settings Inputs */
+    .glass-input, .glass-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .glass-textarea {
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .glass-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, rgba(205,42,62,0.85), rgba(168,31,49,0.9));
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .glass-btn.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+    .glass-btn:active { transform: scale(0.98); }
+
+    /* Floating iOS 27 Liquid Glass Tab Bar */
+    .tab-bar {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      border-radius: 999px;
+      background: var(--tab-bg);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      z-index: 100;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .panel-pad { padding: 18px; margin-bottom: 14px; }
+    .panel-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+    .guide-step { font-size: 12.5px; color: var(--text-muted); line-height: 1.8; margin: 6px 0; }
+    .link-chip {
+      display: inline-block;
+      margin: 4px 0 0 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-red"></div>
+    <div class="orb orb-green"></div>
+    <div class="orb orb-gold"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Floating Pill -->
+    <header class="top-bar glass">
+      <div class="brand">
+        <img src="apple-touch-icon.png" alt="آیکون بورس مجارستان" />
+        <div class="brand-text">
+          <h1>بورس دکتری مجارستان</h1>
+          <span>Stipendium Hungaricum 2027–2028</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" title="تغییر تم">☀️</button>
+    </header>
+
+    <!-- View 1: Checklist Roadmap -->
+    <main id="view-roadmap" class="view active">
+      <section class="hero-card glass">
+        <div class="flag-pill">
+          <span class="flag-dots"><i class="dot-r"></i><i class="dot-w"></i><i class="dot-g"></i></span>
+          ویژه تغییر اقلیم • دانشگاه فردوسی مشهد
+        </div>
+        <h2 class="hero-title">مسیر گام‌به‌گام تا پذیرش دکتری</h2>
+        <p class="hero-sub">آخرین مهلت ثبت‌نام در هر دو سامانه سجاد و بورس مجارستان: <strong>۲۵ دی ۱۴۰۵</strong></p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">زمان باقی‌مانده تا ددلاین</span>
+            <span class="stat-value" id="countdownText">-- روز</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">پیشرفت کل چک‌لیست</span>
+            <span class="stat-value" id="progressPercent">۰٪</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </section>
+
+      <div id="phasesContainer"></div>
+
+      <!-- Add custom task -->
+      <section class="glass panel-pad">
+        <h3 class="panel-title">➕ افزودن مورد جدید</h3>
+        <input type="text" id="newTaskInput" class="glass-input" placeholder="مثلاً: ایمیل زدن به استاد دانشگاه ELTE..." />
+        <button class="glass-btn" id="addTaskBtn">افزودن به مرحله اول</button>
+      </section>
+    </main>
+
+    <!-- View 2: Notes & Links -->
+    <section id="view-notes" class="view">
+      <div class="glass panel-pad">
+        <h3 class="panel-title">📝 یادداشت‌های شخصی اپلای</h3>
+        <textarea id="personalNotes" class="glass-textarea" placeholder="ایمیل اساتید، وضعیت ترجمه مدارک، ایده‌های پروپوزال و نکات مصاحبه را اینجا بنویس... (خودکار ذخیره می‌شود)"></textarea>
+        <div style="font-size:11px; color:var(--text-muted);" id="noteStatus">ذخیره‌سازی خودکار فعال است.</div>
+      </div>
+
+      <div class="glass panel-pad">
+        <h3 class="panel-title">🔗 لینک‌های ضروری</h3>
+        <a class="link-chip" href="https://apply.stipendiumhungaricum.hu" target="_blank" rel="noopener">سامانه Stipendium Hungaricum</a>
+        <a class="link-chip" href="https://sajad.saorg.ir" target="_blank" rel="noopener">سامانه سجاد وزارت علوم</a>
+        <a class="link-chip" href="https://scholarship.saorg.ir/news/249171415146" target="_blank" rel="noopener">متن کامل فراخوان ۱۴۰۵</a>
+      </div>
+    </section>
+
+    <!-- View 3: iOS / GitHub Guide & Backup -->
+    <section id="view-settings" class="view">
+      <div class="glass panel-pad">
+        <h3 class="panel-title">📱 نصب روی آیفون (iOS)</h3>
+        <p class="guide-step">۱. لینک گیت‌هاب پیجز این برنامه را در مرورگر <strong>Safari</strong> باز کن.</p>
+        <p class="guide-step">۲. دکمه <strong>Share</strong> (مربع و فلش رو به بالا) را بزن.</p>
+        <p class="guide-step">۳. گزینه <strong>Add to Home Screen</strong> را انتخاب کن تا آیکون شیشه‌ای مجارستان کنار اپلیکیشن‌های آیفون قرار بگیرد و تمام‌صفحه اجرا شود.</p>
+      </div>
+
+      <div class="glass panel-pad">
+        <h3 class="panel-title">💾 پشتیبان‌گیری اطلاعات</h3>
+        <button class="glass-btn" id="exportBtn">دانلود فایل پشتیبان (JSON)</button>
+        <button class="glass-btn secondary" id="resetBtn">بازنشانی کامل چک‌لیست</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-target="view-roadmap"><span>📋</span>مراحل</button>
+    <button class="tab-btn" data-target="view-notes"><span>📝</span>یادداشت</button>
+    <button class="tab-btn" data-target="view-settings"><span>⚙️</span>نصب و پشتیبان</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'sh_2027_liquid_glass_state_v1';
+
+    const DEFAULT_PHASES = [
+      {
+        id: 'p1', num: '۱', title: 'آماده‌سازی مدارک پایه', date: 'الان تا ۲۰ دی ۱۴۰۵',
+        tasks: [
+          { id: 't1', text: 'ترجمه رسمی مدرک کارشناسی و ریزنمرات (همراه مهرها)', done: false },
+          { id: 't2', text: 'گرفتن گواهی اشتغال به تحصیل ترم ۳ ارشد تغییر اقلیم (فردوسی)', done: false },
+          { id: 't3', text: 'آماده‌سازی مدرک زبان انگلیسی (IELTS / TOEFL یا معادل)', done: false },
+          { id: 't4', text: 'تهیه رزومه آکادمیک (CV) و انگیزه‌نامه تخصصی دکتری', done: false },
+          { id: 't5', text: 'اسکن باکیفیت گذرنامه معتبر', done: false }
+        ]
+      },
+      {
+        id: 'p2', num: '۲', title: 'یافتن استاد راهنما و پروپوزال', date: 'هم‌زمان تا ۲۵ دی ۱۴۰۵',
+        tasks: [
+          { id: 't6', text: 'انتخاب رشته‌های دکتری تغییر اقلیم در ELTE، BME، سگد و دبرسن', done: false },
+          { id: 't7', text: 'نگارش پروپوزال تحقیقاتی دکتری (مدل‌سازی اقلیم / خشکسالی / CMIP6)', done: false },
+          { id: 't8', text: 'ایمیل زدن به اساتید مجارستان برای گرفتن نامه پذیرش (Supervisor Letter)', done: false }
+        ]
+      },
+      {
+        id: 'p3', num: '۳', title: 'ثبت‌نام دوگانه (بورس مجارستان + سجاد)', date: 'مهلت نهایی: ۲۵ دی ۱۴۰۵',
+        tasks: [
+          { id: 't9', text: 'ساخت اکانت و ثبت‌نام در apply.stipendiumhungaricum.hu', done: false },
+          { id: 't10', text: 'آپلود کامل مدارک، توصیه‌نامه‌ها و پروپوزال در پورتال مجارستان', done: false },
+          { id: 't11', text: 'ثبت‌نام هم‌زمان در سامانه سجاد (sajad.saorg.ir)', done: false },
+          { id: 't12', text: 'دریافت کد رهگیری از هر دو سامانه و چک نهایی', done: false }
+        ]
+      },
+      {
+        id: 'p4', num: '۴', title: 'ارزیابی اولیه و گواهی پزشکی', date: 'مهلت پزشکی: ۲۶ فروردین ۱۴۰۶',
+        tasks: [
+          { id: 't13', text: 'پیگیری نامزدی (Nomination) از سمت وزارت علوم ایران', done: false },
+          { id: 't14', text: 'انجام معاینات پزشکی و آپلود گواهی سلامت رسمی', done: false }
+        ]
+      },
+      {
+        id: 'p5', num: '۵', title: 'آزمون و مصاحبه دانشگاه‌ها', date: 'بهار ۱۴۰۶ (فروردین تا خرداد)',
+        tasks: [
+          { id: 't15', text: 'آمادگی برای ارائه آنلاین پروپوزال دکتری به زبان انگلیسی', done: false },
+          { id: 't16', text: 'شرکت در مصاحبه علمی دانشگاه‌های مجارستان', done: false }
+        ]
+      },
+      {
+        id: 'p6', num: '۶', title: 'نتایج نهایی، ویزا و اعزام', date: 'تیر تا ۸ مهر ۱۴۰۶',
+        tasks: [
+          { id: 't17', text: 'دریافت نامه پذیرش نهایی (Letter of Award) در اواسط تیر ۱۴۰۶', done: false },
+          { id: 't18', text: 'درخواست ویزای تحصیلی مجارستان و رزرو خوابگاه یا خانه', done: false },
+          { id: 't19', text: 'خرید بلیت و ورود به مجارستان (۸ مهر ۱۴۰۶)', done: false }
+        ]
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      phases: DEFAULT_PHASES,
+      notes: '',
+      theme: 'dark'
+    };
+
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    // Countdown to 15 Jan 2027 (25 Dey 1405)
+    function updateCountdown() {
+      const target = new Date('2027-01-15T23:59:59+03:30').getTime();
+      const now = Date.now();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('countdownText');
+      if (diffDays > 0) el.textContent = diffDays.toLocaleString('fa-IR') + ' روز';
+      else if (diffDays === 0) el.textContent = 'امروز!';
+      else el.textContent = 'به پایان رسید';
+    }
+
+    function renderPhases() {
+      const container = document.getElementById('phasesContainer');
+      container.innerHTML = '';
+      let total = 0, done = 0;
+
+      state.phases.forEach((phase, idx) => {
+        const pDone = phase.tasks.filter(t => t.done).length;
+        total += phase.tasks.length;
+        done += pDone;
+
+        const card = document.createElement('div');
+        card.className = 'phase-card glass' + (idx === 0 ? ' open' : '');
+
+        card.innerHTML = `
+          <button class="phase-header" type="button">
+            <div class="phase-meta">
+              <div class="phase-num">${phase.num}</div>
+              <div>
+                <h3 class="phase-title">${phase.title}</h3>
+                <span class="phase-date">${phase.date}</span>
+              </div>
+            </div>
+            <span class="phase-badge">${pDone}/${phase.tasks.length}</span>
+          </button>
+          <div class="phase-body"></div>
+        `;
+
+        card.querySelector('.phase-header').addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        const body = card.querySelector('.phase-body');
+        phase.tasks.forEach(task => {
+          const item = document.createElement('div');
+          item.className = 'task-item' + (task.done ? ' done' : '');
+          item.innerHTML = `
+            <div class="check-circle">${task.done ? '✓' : ''}</div>
+            <div class="task-text">${task.text}</div>
+          `;
+          item.addEventListener('click', () => {
+            task.done = !task.done;
+            saveState();
+            renderPhases();
+          });
+          body.appendChild(item);
+        });
+
+        container.appendChild(card);
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressPercent').textContent = pct.toLocaleString('fa-IR') + '٪';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    // Add custom task
+    document.getElementById('addTaskBtn').addEventListener('click', () => {
+      const input = document.getElementById('newTaskInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.phases[0].tasks.unshift({ id: 'c' + Date.now(), text: val, done: false });
+      input.value = '';
+      saveState();
+      renderPhases();
+    });
+
+    // Notes auto-save
+    const notesEl = document.getElementById('personalNotes');
+    notesEl.value = state.notes || '';
+    notesEl.addEventListener('input', () => {
+      state.notes = notesEl.value;
+      saveState();
+      document.getElementById('noteStatus').textContent = 'ذخیره شد ✓';
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    // Theme
+    const themeBtn = document.getElementById('themeToggle');
+    function applyTheme() {
+      document.body.classList.toggle('light', state.theme === 'light');
+      themeBtn.textContent = state.theme === 'light' ? '🌙' : '☀️';
+      document.getElementById('theme-meta').setAttribute('content', state.theme === 'light' ? '#edf2f7' : '#0b1120');
+    }
+    themeBtn.addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState();
+      applyTheme();
+    });
+
+    // Export / Reset
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hungary-phd-backup.json';
+      a.click();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (confirm('تمام تیک‌ها و یادداشت‌ها پاک شود؟')) {
+        state = { phases: DEFAULT_PHASES, notes: '', theme: state.theme };
+        notesEl.value = '';
+        saveState();
+        renderPhases();
+      }
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    applyTheme();
+    updateCountdown();
+    renderPhases();
+  </script>
+</body>
+</html>
